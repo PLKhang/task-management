@@ -1,0 +1,19 @@
+```java
+package com.ptithcm.intern_project.common.annotation.validator;
+
+import com.ptithcm.intern_project.common.annotation.GenderConstraint;
+import com.ptithcm.intern_project.model.UserInfo;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
+
+public class GenderValidator implements ConstraintValidator<GenderConstraint, String> {
+
+    @Override
+    public boolean isValid(String value, ConstraintValidatorContext context) {
+        if (value == null) return true;
+        if (value.isEmpty()) return true;
+        return UserInfo.Gender.exists(value);
+    }
+}
+
+```
